@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Statistiques RH</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div th:replace="admin/dashboard :: navbar"></div>
+<div class="container mt-4">
+    <h2>Statistiques RH</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <h5>Jours consommés par département</h5>
+            <canvas id="joursParDept"></canvas>
+        </div>
+        <div class="col-md-6">
+            <h5>Taux d’acceptation des congés</h5>
+            <canvas id="tauxAcceptation"></canvas>
+        </div>
+    </div>
+</div>
+<script>
+// Exemple de données statiques, à remplacer par des données dynamiques via Thymeleaf
+const joursParDept = {
+    labels: ['IT', 'RH', 'Finance'],
+    datasets: [{ label: 'Jours consommés', data: [12, 8, 15], backgroundColor: ['#0d6efd', '#198754', '#ffc107'] }]
+};
+const tauxAcceptation = {
+    labels: ['Accepté', 'Refusé'],
+    datasets: [{ label: 'Taux', data: [80, 20], backgroundColor: ['#198754', '#dc3545'] }]
+};
+new Chart(document.getElementById('joursParDept'), { type: 'bar', data: joursParDept });
+new Chart(document.getElementById('tauxAcceptation'), { type: 'pie', data: tauxAcceptation });
+</script>
+</body>
+</html>

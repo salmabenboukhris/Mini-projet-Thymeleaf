@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Demandes de Congé</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div th:replace="admin/dashboard :: navbar"></div>
+<div class="container mt-4">
+    <h2>Demandes de Congé</h2>
+    <a href="/conges/form" class="btn btn-primary mb-3">Nouvelle demande</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Employé</th>
+                <th>Type</th>
+                <th>Date début</th>
+                <th>Date fin</th>
+                <th>Statut</th>
+                <th>Motif</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="demande : ${demandes}">
+                <td th:text="${demande.id}"></td>
+                <td th:text="${demande.employe.nom}"></td>
+                <td th:text="${demande.typeConge.libelle}"></td>
+                <td th:text="${demande.dateDebut}"></td>
+                <td th:text="${demande.dateFin}"></td>
+                <td th:text="${demande.statut}"></td>
+                <td th:text="${demande.motif}"></td>
+                <td>
+                    <a th:href="@{'/conges/valider/' + ${demande.id}}" class="btn btn-success btn-sm">Valider</a>
+                    <a th:href="@{'/conges/refuser/' + ${demande.id}}" class="btn btn-danger btn-sm">Refuser</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

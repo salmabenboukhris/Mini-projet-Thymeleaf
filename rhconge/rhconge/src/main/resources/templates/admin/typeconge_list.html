@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Types de Congé</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div th:replace="admin/dashboard :: navbar"></div>
+<div class="container mt-4">
+    <h2>Types de Congé</h2>
+    <a href="/admin/typesconge/new" class="btn btn-primary mb-3">Ajouter un type</a>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Libellé</th>
+                <th>Quota Annuel</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="type : ${types}">
+                <td th:text="${type.id}"></td>
+                <td th:text="${type.libelle}"></td>
+                <td th:text="${type.quotaAnnuel}"></td>
+                <td>
+                    <a th:href="@{'/admin/typesconge/edit/' + ${type.id}}" class="btn btn-warning btn-sm">Modifier</a>
+                    <a th:href="@{'/admin/typesconge/delete/' + ${type.id}}" class="btn btn-danger btn-sm">Supprimer</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
